@@ -1,57 +1,56 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="dark">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LotoPro | Gerador Inteligente de Loterias</title>
-    <!-- Bootstrap 5.3 CSS -->
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://jsdelivr.net">
+    <!-- Bootstrap 5 Local -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
     <style>
         body {
-            background-color: #0b1120;
+            background-color: #f0f4f8;
+            color: #1e293b;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
         .navbar-custom {
-            background-color: #090e1a;
-            border-bottom: 1px solid #1e293b;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
         }
         .card-custom {
-            background-color: #131c31;
-            border: 1px solid #23304d;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
         }
         .bola-loteria {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 0.95rem;
-            color: #fff;
-            box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.3), 0 3px 6px rgba(0, 0, 0, 0.25);
+            font-size: 1rem;
+            color: #ffffff;
+            box-shadow: inset -2px -3px 5px rgba(0, 0, 0, 0.2), 0 3px 6px rgba(0, 0, 0, 0.12);
         }
-        .bg-megasena { background: linear-gradient(135deg, #10b981, #047857); }
-        .bg-lotofacil { background: linear-gradient(135deg, #a855f7, #6b21a8); }
-        .bg-lotomania { background: linear-gradient(135deg, #f97316, #c2410c); }
-        .bg-quina     { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .bg-megasena { background: linear-gradient(135deg, #10b981, #059669); }
+        .bg-lotofacil { background: linear-gradient(135deg, #9333ea, #6b21a8); }
+        .bg-lotomania { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .bg-quina     { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
     </style>
 </head>
 <body>
 
-    <!-- Navbar Bootstrap -->
-    <nav class="navbar navbar-custom sticky-top py-3">
+    <!-- Barra Superior Clara -->
+    <nav class="navbar navbar-custom sticky-top py-3 shadow-sm">
         <div class="container" style="max-width: 900px;">
-            <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-success" href="/">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-decoration-none" href="/">
                 <span class="fs-4">🍀</span>
-                <span class="fs-4 text-white">Loto<span class="text-success">Pro</span></span>
+                <span class="fs-4 text-dark">Loto<span class="text-success">Pro</span></span>
             </a>
-            <span class="badge rounded-pill text-bg-secondary border border-secondary-subtle px-3 py-2">
-                <i class="bi bi-shield-check me-1"></i> Gerador Oficial
+            <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2">
+                ✓ Gerador Oficial
             </span>
         </div>
     </nav>
@@ -59,17 +58,17 @@
     <!-- Conteúdo Principal -->
     <main class="container my-5 flex-grow-1" style="max-width: 900px;">
         <div class="text-center mb-4">
-            <h1 class="fw-bold text-white mb-2">Gere seus palpites com precisão</h1>
-            <p class="text-secondary">Escolha a modalidade, defina a quantidade de jogos e copie ou baixe seus volantes.</p>
+            <h1 class="fw-bold text-dark mb-2">Gere seus palpites com precisão</h1>
+            <p class="text-muted">Escolha a modalidade, defina a quantidade de jogos e copie ou baixe seus volantes.</p>
         </div>
 
-        <!-- Card de Controle -->
-        <div class="card card-custom shadow-lg rounded-4 mb-5">
+        <!-- Painel de Controle Branco -->
+        <div class="card card-custom shadow-sm rounded-4 mb-5">
             <div class="card-body p-4">
                 <form method="POST" class="row g-3 align-items-end">
                     <div class="col-md-6">
-                        <label for="loteria" class="form-label fw-semibold text-light">Modalidade</label>
-                        <select id="loteria" name="loteria" class="form-select form-select-lg bg-dark border-secondary text-white">
+                        <label for="loteria" class="form-label fw-semibold text-dark">Modalidade</label>
+                        <select id="loteria" name="loteria" class="form-select form-select-lg">
                             <option value="megasena" {% if loteria == 'megasena' %}selected{% endif %}>Mega-Sena (6 dezenas)</option>
                             <option value="lotofacil" {% if loteria == 'lotofacil' %}selected{% endif %}>Lotofácil (15 dezenas)</option>
                             <option value="lotomania" {% if loteria == 'lotomania' %}selected{% endif %}>Lotomania (50 dezenas - Quadrantes)</option>
@@ -78,14 +77,14 @@
                     </div>
 
                     <div class="col-md-3">
-                        <label for="quantidade" class="form-label fw-semibold text-light">Jogos (1 a 20)</label>
+                        <label for="quantidade" class="form-label fw-semibold text-dark">Jogos (1 a 20)</label>
                         <input type="number" id="quantidade" name="quantidade" min="1" max="20" value="{{ quantidade }}"
-                            class="form-control form-control-lg bg-dark border-secondary text-white">
+                            class="form-control form-control-lg">
                     </div>
 
                     <div class="col-md-3 d-grid">
                         <button type="submit" class="btn btn-success btn-lg fw-bold shadow-sm">
-                            <i class="bi bi-shuffle me-1"></i> Gerar
+                            🎲 Gerar
                         </button>
                     </div>
                 </form>
@@ -95,40 +94,39 @@
         <!-- Seção de Resultados -->
         {% if jogos %}
             {% set info = {
-                'megasena':  {'nome': 'Mega-Sena', 'badge': 'text-bg-success'},
-                'lotofacil': {'nome': 'Lotofácil', 'badge': 'text-bg-primary'},
-                'lotomania': {'nome': 'Lotomania', 'badge': 'text-bg-warning'},
-                'quina':     {'nome': 'Quina',     'badge': 'text-bg-info'}
+                'megasena':  {'nome': 'Mega-Sena', 'badge': 'bg-success'},
+                'lotofacil': {'nome': 'Lotofácil', 'badge': 'bg-primary'},
+                'lotomania': {'nome': 'Lotomania', 'badge': 'bg-warning text-dark'},
+                'quina':     {'nome': 'Quina',     'badge': 'bg-info text-dark'}
             } %}
 
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                 <div class="d-flex align-items-center gap-2">
-                    <h4 class="fw-bold text-white mb-0">Jogos Gerados</h4>
+                    <h4 class="fw-bold text-dark mb-0">Jogos Gerados</h4>
                     <span class="badge rounded-pill {{ info[loteria].badge }} px-3 py-2">
                         {{ info[loteria].nome }}
                     </span>
                 </div>
 
                 <div class="btn-group" role="group">
-                    <button type="button" onclick="copiarJogos()" class="btn btn-outline-light btn-sm px-3">
-                        <i class="bi bi-clipboard me-1"></i> Copiar Tudo
+                    <button type="button" onclick="copiarJogos()" class="btn btn-outline-secondary btn-sm px-3 bg-white">
+                        📋 Copiar Tudo
                     </button>
-                    <button type="button" onclick="baixarTxt()" class="btn btn-outline-light btn-sm px-3">
-                        <i class="bi bi-download me-1"></i> Baixar .TXT
+                    <button type="button" onclick="baixarTxt()" class="btn btn-outline-secondary btn-sm px-3 bg-white">
+                        ⬇️ Baixar .TXT
                     </button>
                 </div>
             </div>
 
-            <!-- Alerta Toast de Cópia -->
-            <div id="alerta-copia" class="alert alert-success d-none py-2 px-3 small" role="alert">
-                <i class="bi bi-check-circle-fill me-1"></i> Jogos copiados para a área de transferência!
+            <div id="alerta-copia" class="alert alert-success d-none py-2 px-3 small shadow-sm" role="alert">
+                ✓ Jogos copiados para a área de transferência!
             </div>
 
             <div id="lista-jogos" class="d-flex flex-column gap-3">
                 {% for jogo in jogos %}
                 <div class="card card-custom rounded-3 shadow-sm">
                     <div class="card-body d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 py-3 px-4">
-                        <span class="badge bg-dark border border-secondary text-secondary text-uppercase px-3 py-2 jogo-numero">
+                        <span class="badge bg-light border text-secondary text-uppercase px-3 py-2 jogo-numero">
                             Jogo {{ "%02d"|format(loop.index) }}
                         </span>
                         <div class="d-flex flex-wrap gap-2">
@@ -143,15 +141,13 @@
         {% endif %}
     </main>
 
-    <!-- Rodapé -->
-    <footer class="border-top border-secondary-subtle py-4 text-center text-secondary small mt-auto">
+    <!-- Rodapé Claro -->
+    <footer class="bg-white border-top py-4 text-center text-muted small mt-auto">
         <div class="container">
             Os números são gerados de forma independente para fins recreativos. Jogue com responsabilidade.
         </div>
     </footer>
 
-    <!-- Bootstrap JS Bundle -->
-    <script src="https://jsdelivr.net"></script>
     <script>
         function obterTextoJogos() {
             const cards = document.querySelectorAll('#lista-jogos .card');
